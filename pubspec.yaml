@@ -1,0 +1,52 @@
+name: art_scanner
+description: "A new Flutter project."
+publish_to: 'none' 
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # 📸 گرفتن عکس از دوربین و گالری
+  camera: ^0.10.5+9
+  image_picker: ^1.2.0
+
+  # ✨ UI
+  provider: ^6.0.5
+  flutter_blur: ^0.0.2
+  animated_background: ^2.0.0
+  google_fonts: ^6.3.1
+  cupertino_icons: ^1.0.8
+  url_launcher: ^6.3.2
+
+  # 🧠 پردازش تصویر (برای تار کردن و پیش‌پردازش)
+  image: ^3.3.0
+
+  # 🌐 ارتباط با API جمنای
+  http: ^1.2.0
+
+  # 💾 برای ذخیره کردن API Key کاربر
+  shared_preferences: ^2.2.3
+
+  # 🌀 نمایش لودینگ و انیمیشن
+  flutter_spinkit: ^5.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.10.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/logo.jpg
+    - assets/robot_wave.gif
+
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/logo.jpg"
