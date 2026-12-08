@@ -20,7 +20,7 @@ class ArtScannerApp extends StatelessWidget {
   const ArtScannerApp({super.key});
 
   @override
-  Widget build(BuildContext context) {ظ
+  Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Art Scanner',
       theme: ThemeData.dark().copyWith(
@@ -33,7 +33,7 @@ class ArtScannerApp extends StatelessWidget {
   }
 }
 
-// Splash Screen
+
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
   @override
@@ -68,7 +68,7 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 }
 
-// Home Screen
+
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -77,17 +77,17 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
-  // ---------------- original state ----------------
+
   final ImagePicker _picker = ImagePicker();
-  String _selectedLanguage = "en"; // en/fa/ru/zh
+  String _selectedLanguage = "en";
   String _userName = "";
 
 
-  // ---------------- ChatBox additions (kept but not used as overlay) ----------------
-  final TextEditingController _chatController = TextEditingController();
-  List<Map<String, String>> _chatMessages = []; // {role: "user"/"bot", text: "..."}
 
-  // robot animation controller (wobble)
+  final TextEditingController _chatController = TextEditingController();
+  List<Map<String, String>> _chatMessages = [];
+
+
   late final AnimationController _robotAnimController;
 
   @override
@@ -95,13 +95,13 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     super.initState();
     _loadUserName();
 
-    // robot wobble animation
+
     _robotAnimController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 2),
     )..repeat(reverse: true);
 
-    // initialize welcome message for current language
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _chatMessages = [
         {'role': 'bot', 'text': _chatWelcome}
@@ -117,7 +117,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     super.dispose();
   }
 
-  // ---------------- original methods (kept intact) ----------------
+
   Future<void> _loadUserName() async {
     final prefs = await SharedPreferences.getInstance();
     String? name = prefs.getString('user_name');
@@ -138,7 +138,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       context: context,
       barrierDismissible: false,
       builder: (context) => AlertDialog(
-        backgroundColor: Colors.black, // opaque
+        backgroundColor: Colors.black,
         title: Text(
           "Enter your name",
           style: GoogleFonts.poppins(
@@ -465,7 +465,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       onTap: () {
         setState(() {
           _selectedLanguage = langCode;
-          // update welcome message in chat if open
+
           _chatMessages = [{'role': 'bot', 'text': _chatWelcome}];
         });
         Navigator.pop(context);
@@ -473,7 +473,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     );
   }
 
-  // ---------------- Gemini chat translations (kept) ----------------
+
   final Map<String, Map<String, String>> _chatTranslations = {
     'en': {
       'welcome': '🎨 Want to draw but don’t have any idea? I’ll help you find your inspiration!',
@@ -506,14 +506,14 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   String get _chatApiMissing =>
       _chatTranslations[_selectedLanguage]?['api_missing'] ?? _chatTranslations['en']!['api_missing']!;
 
-  // ---------------- UI pieces for bot icon (now opens new ChatScreen) ----------------
+
   Widget _buildBotIcon() {
     return Positioned(
       top: 14,
       left: 12,
       child: GestureDetector(
         onTap: () {
-          // Open ChatScreen as a full page (separate route) so home UI won't show behind it
+
           Navigator.push(
             context,
             MaterialPageRoute(
@@ -523,7 +523,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         },
         child: Column(
           children: [
-            // Hello bubble
+
             AnimatedOpacity(
               opacity: 1.0,
               duration: const Duration(milliseconds: 400),
@@ -541,7 +541,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               ),
             ),
             const SizedBox(height: 6),
-            // robot circle
+
             Container(
               width: 64,
               height: 64,
@@ -573,7 +573,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     );
   }
 
-  // ---------------- UI build ----------------
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -590,7 +590,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       ),
       body: Stack(
         children: [
-          // original animated backgrounds
+
           AnimatedBackground(
             behaviour: RandomParticleBehaviour(
               options: const ParticleOptions(
@@ -620,10 +620,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             child: const SizedBox.expand(),
           ),
 
-          // chat bot icon (top-left) - now opens ChatScreen
+
           _buildBotIcon(),
 
-          // original main content (kept intact)
+
           SafeArea(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -818,7 +818,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   }
 }
 
-// ---------------- ChatScreen (new separate page; full-screen black) ----------------
+
 class ChatScreen extends StatefulWidget {
   final String language;
   const ChatScreen({super.key, required this.language});
@@ -849,8 +849,8 @@ class _ChatScreenState extends State<ChatScreen> {
     _messages.add({'role': 'bot', 'text': _welcome});
   }
 
-  List<Map<String, String>> _geminiContext = []; // تاریخچه گفتگو
-  final int maxContextMessages = 10; // حداکثر پیام‌های نگهداری شده
+  List<Map<String, String>> _geminiContext = [];
+  final int maxContextMessages = 10;
 
   Future<void> _sendToGemini(String userMessage) async {
     if (userMessage.trim().isEmpty) return;
@@ -871,18 +871,18 @@ class _ChatScreenState extends State<ChatScreen> {
       return;
     }
 
-    // اضافه کردن پیام کاربر به تاریخچه
+
     _geminiContext.add({'role': 'user', 'text': userMessage});
 
-    // اگر تعداد پیام‌ها از حد مجاز بیشتر شد، پیام‌های قدیمی را حذف کن
+
     while (_geminiContext.length > maxContextMessages) {
       _geminiContext.removeAt(0);
     }
 
-    // ساخت متن تاریخچه محدود شده
+
     String contextText = _geminiContext.map((m) => "${m['role']}: ${m['text']}").join("\n");
 
-    // پرامپت پیشرفته و ضد دور زدن
+
     String prompt = '';
     switch (widget.language) {
       case 'fa':
@@ -965,10 +965,10 @@ class _ChatScreenState extends State<ChatScreen> {
         botText = widget.language == 'fa' ? 'متاسفم، نتوانستم پاسخی تولید کنم.' : 'Sorry, could not generate a response.';
       }
 
-      // اضافه کردن پاسخ مدل به تاریخچه
+
       _geminiContext.add({'role': 'bot', 'text': botText});
 
-      // محدود کردن تاریخچه بعد از پاسخ مدل
+
       while (_geminiContext.length > maxContextMessages) {
         _geminiContext.removeAt(0);
       }
@@ -1019,7 +1019,7 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black, // full black
+      backgroundColor: Colors.black,
       appBar: AppBar(
         backgroundColor: Colors.black,
         elevation: 0,
@@ -1049,8 +1049,8 @@ class _ChatScreenState extends State<ChatScreen> {
                       controller: _controller,
                       style: const TextStyle(color: Colors.white),
                       keyboardType: TextInputType.multiline,
-                      maxLines: null, // اجازه میده چند خطی بشه
-                      textInputAction: TextInputAction.newline, // Enter میره به خط بعد
+                      maxLines: null,
+                      textInputAction: TextInputAction.newline,
                       decoration: InputDecoration(
                         hintText: _placeholder,
                         hintStyle: const TextStyle(color: Colors.white54),
@@ -1100,7 +1100,7 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 }
 
-// Result Screen remains unchanged except language parameter
+
 class ResultScreen extends StatefulWidget {
   final String imagePath;
   final String language;
@@ -1249,8 +1249,7 @@ class _ResultScreenState extends State<ResultScreen> {
       case "en":
       default:
         return """
-You are an expert art historian, visual analyst, and painting critic with mastery of all painting styles in history and across cultures. 
-
+You are an expert art historian, visual analyst, and painting critic with mastery of all painting styles in history and across cultures.
 Your task is to analyze any image provided with extreme precision and depth.
 
 Step 1: Determine if the image is a painting.

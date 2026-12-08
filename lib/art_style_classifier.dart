@@ -11,7 +11,7 @@ class ArtStyleClassifier {
   }
 
   Future<List<double>> predict(img.Image image) async {
-    // resize و normalize تصویر
+
     img.Image resized = img.copyResize(image, width: 224, height: 224);
 
     List<List<List<double>>> input = List.generate(224, (y) =>

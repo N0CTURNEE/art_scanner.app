@@ -94,16 +94,16 @@ class _CameraScreenState extends State<CameraScreen> {
       backgroundColor: Colors.black,
       body: Column(
         children: [
-          // پیش نمایش دوربین
+
           if (controller != null && controller!.value.isInitialized)
             Expanded(child: CameraPreview(controller!)),
-          // دکمه‌ها پایین صفحه
+
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 20),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // فلش
+
                 FloatingActionButton(
                   heroTag: 'flash',
                   backgroundColor: Colors.black54,
@@ -114,7 +114,7 @@ class _CameraScreenState extends State<CameraScreen> {
                   onPressed: toggleFlash,
                 ),
                 const SizedBox(width: 30),
-                // دکمه عکس گرفتن
+
                 GestureDetector(
                   onTap: () async {
                     final image = await controller!.takePicture();
@@ -138,7 +138,7 @@ class _CameraScreenState extends State<CameraScreen> {
                   ),
                 ),
                 const SizedBox(width: 30),
-                // گالری
+
                 FloatingActionButton(
                   heroTag: 'gallery',
                   backgroundColor: Colors.black54,

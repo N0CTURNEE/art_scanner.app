@@ -1,7 +1,7 @@
 import 'package:image/image.dart' as img;
 
 List<List<List<double>>> preprocessImage(img.Image image) {
-  // Resize به 224x224
+
   img.Image resized = img.copyResize(image, width: 224, height: 224);
 
   List<List<List<double>>> result = List.generate(224, (y) =>
